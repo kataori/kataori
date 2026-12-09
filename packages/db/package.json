@@ -1,0 +1,83 @@
+{
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "author": "nin138 <ninian138@gmail.com>",
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "prepack": "yarn build && node ../../scripts/check-package-artifacts.mjs ."
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.12",
+    "@types/pg": "8.23.1",
+    "@types/sqlstring": "2.3.2",
+    "graphql": "^16.15.0",
+    "mysql2": "^3.24.6",
+    "pg": "8.23.1",
+    "tsdown": "^0.23.7",
+    "typescript": "^6.0.3"
+  },
+  "name": "@kataori/db",
+  "description": "Shared SQL, database clients and transactions for Kataori",
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./mysql": {
+      "import": "./dist/mysql.mjs",
+      "require": "./dist/mysql.cjs"
+    },
+    "./postgres": {
+      "import": "./dist/postgres.mjs",
+      "require": "./dist/postgres.cjs"
+    },
+    "./graphql": {
+      "import": "./dist/graphql.mjs",
+      "require": "./dist/graphql.cjs"
+    },
+    "./internal/*": {
+      "import": "./dist/*.mjs",
+      "require": "./dist/*.cjs"
+    },
+    "./schema": {
+      "import": "./dist/schema.mjs",
+      "require": "./dist/schema.cjs"
+    },
+    "./testing": {
+      "import": "./dist/testing.mjs",
+      "require": "./dist/testing.cjs"
+    }
+  },
+  "dependencies": {
+    "postgres-array": "~2.0.0",
+    "sqlstring": "^2.3.3"
+  },
+  "peerDependencies": {
+    "graphql": "^16.14.2 || ^17.0.0",
+    "mysql2": "^3.24.4",
+    "pg": "^8.16.3"
+  },
+  "peerDependenciesMeta": {
+    "graphql": {
+      "optional": true
+    },
+    "mysql2": {
+      "optional": true
+    },
+    "pg": {
+      "optional": true
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "types": [
+      "node",
+      "vitest/globals"
+    ],
+    "isolatedModules": true,
+    "declaration": false,
+    "noEmit": true,
+    "rootDir": ".",
+    "allowJs": true,
+    "sourceMap": true
+  },
+  "include": [
+    "packages/*/src/**/*.ts",
+    "vitest.config.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "dist_prev"
+  ]
+}

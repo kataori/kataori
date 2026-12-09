@@ -1,0 +1,49 @@
+{
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "author": "nin138 <ninian138@gmail.com>",
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "prepack": "yarn workspace @kataori/db build && yarn build && node ../../scripts/check-package-artifacts.mjs ."
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.12",
+    "graphql": "^16.15.0",
+    "tsdown": "^0.23.7",
+    "typescript": "^6.0.3"
+  },
+  "name": "@kataori/entity",
+  "description": "Typed entities, scoped queries and GraphQL application APIs",
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./errorCode": {
+      "import": "./dist/errorCode.mjs",
+      "require": "./dist/errorCode.cjs"
+    },
+    "./testing": {
+      "import": "./dist/testing.mjs",
+      "require": "./dist/testing.cjs"
+    }
+  },
+  "dependencies": {
+    "@kataori/db": "workspace:^"
+  },
+  "peerDependencies": {
+    "graphql": "^16.14.2 || ^17.0.0"
+  }
+}

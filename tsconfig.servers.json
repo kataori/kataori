@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "noEmit": true
+  },
+  "include": [
+    "examples/playground/**/*.ts",
+    "test/integration/**/*.ts",
+    "test/package/**/*.ts",
+    "test/bench/**/*.ts",
+    "test/typecheck/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "dist_prev"
+  ]
+}

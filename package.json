@@ -1,0 +1,84 @@
+{
+  "name": "kataori",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "packageManager": "yarn@4.18.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "volta": {
+    "node": "24.15.0"
+  },
+  "scripts": {
+    "build": "yarn build:db && yarn build:entity && yarn build:migration",
+    "format": "biome format --write",
+    "check": "biome check --write",
+    "lint": "biome lint",
+    "fix:order": "biome check --only=assist/source/organizeImports --write",
+    "test": "vitest run --coverage",
+    "test:single": "vitest run",
+    "playground": "tsx watch --include \"examples/playground/**/*.ts\" --include \"packages/*/src/**/*.ts\" --include \"examples/playground/tsconfig.json\" --include \"tsconfig.json\" examples/playground/start.ts",
+    "playground:run": "tsx examples/playground/start.ts",
+    "playground:typecheck": "tsc --project examples/playground/tsconfig.json",
+    "playground:graphql": "tsx watch examples/playground/server.ts",
+    "bench:prepared": "tsx test/bench/prepared-statements.ts",
+    "test:unit": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:integration": "tsx --test test/integration/*/*.integration.ts",
+    "test:typecheck": "tsc --project tsconfig.test.json --noEmit && tsc --project tsconfig.servers.json",
+    "test:integration:postgres": "tsx --test test/integration/postgres/*.integration.ts",
+    "test:package": "tsx --test --test-concurrency=1 test/package/*.integration.ts",
+    "playground:sql": "PLAYGROUND_SQL=1 yarn playground",
+    "build:db": "yarn workspace @kataori/db build",
+    "build:entity": "yarn workspace @kataori/entity build",
+    "test:boundaries": "node scripts/check-package-boundaries.mjs",
+    "build:migration": "yarn workspace @kataori/migration build",
+    "playground:migration": "tsx examples/playground/schema-migration.ts",
+    "playground:uuid": "tsx examples/playground/uuid-global-id.ts",
+    "test:integration:mysql": "tsx --test test/integration/mysql/*.integration.ts",
+    "test:integration:app": "tsx --test test/integration/app/*.integration.ts",
+    "test:integration:multi-db": "tsx --test test/integration/multi-db/*.integration.ts",
+    "test:unit:db": "vitest run packages/db/src",
+    "test:unit:entity": "vitest run packages/entity/src",
+    "test:unit:migration": "vitest run packages/migration/src"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@kataori/db": "workspace:^",
+    "@kataori/entity": "workspace:^",
+    "@kataori/migration": "workspace:^",
+    "@types/node": "^25.9.12",
+    "@types/pg": "8.23.1",
+    "@types/sqlstring": "2.3.2",
+    "@vitest/coverage-v8": "^5.1.2",
+    "esbuild": "^0.28.2",
+    "graphql": "^16.15.0",
+    "graphql-yoga": "^5.24.6",
+    "graphql17": "npm:graphql@^17.0.0",
+    "husky": "9.1.7",
+    "ioredis": "^6.1.0",
+    "lint-staged": "^17.6.2",
+    "mysql2": "^3.24.6",
+    "pg": "8.23.1",
+    "tsdown": "^0.23.7",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "undici": "~6.29.1",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  },
+  "resolutions": {
+    "qs": "^6.17.1",
+    "tar": "^7.5.24",
+    "undici": "~6.29.1"
+  },
+  "lint-staged": {
+    "*.ts": [
+      "yarn check --no-errors-on-unmatched"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "author": "nin138 <ninian138@gmail.com>",
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "prepack": "yarn workspace @kataori/db build && yarn build && node ../../scripts/check-package-artifacts.mjs ."
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.12",
+    "tsdown": "^0.23.7",
+    "typescript": "^6.0.3"
+  },
+  "name": "@kataori/migration",
+  "description": "Declarative schema snapshots and migration SQL generation for Kataori",
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./runner": {
+      "import": "./dist/runner.mjs",
+      "require": "./dist/runner.cjs"
+    },
+    "./testing": {
+      "import": "./dist/testing.mjs",
+      "require": "./dist/testing.cjs"
+    }
+  },
+  "dependencies": {
+    "@kataori/db": "workspace:^",
+    "cac": "^7.1.1",
+    "esbuild": "^0.28.2"
+  },
+  "bin": {
+    "kataori-migration": "./dist/cli/index.mjs"
+  }
+}
