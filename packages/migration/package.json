@@ -45,6 +45,6 @@
     "esbuild": "^0.28.2"
   },
   "bin": {
-    "kataori-migration": "./dist/cli/index.mjs"
+    "kataori": "./dist/cli/index.mjs"
   }
 }

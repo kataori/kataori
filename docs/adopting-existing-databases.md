@@ -35,7 +35,7 @@ export default defineMigrationConfig({
 For MySQL, install `mysql2`, set the dialect to `"mysql"`, and return a `MysqlClient` from `@kataori/db/mysql` in `connect`. Import covers the connected database on MySQL and `current_schema()` on PostgreSQL. [Connection examples for both databases](../packages/migration/README.md#apply-migrations-to-the-database)
 
 ```sh
-yarn kataori-migration dump-schema --out ./db/schema.ts
+yarn kataori dump-schema --out ./db/schema.ts
 ```
 
 Review the generated tables, columns, keys, and constraints. Import skips the configured legacy ledger and preserves its rows. Add `import { tables } from "./db/schema.js";` to your config and pass that array as `tables`. Keep `legacyHistoryTable` in the config for future `drift` checks.
@@ -43,8 +43,8 @@ Review the generated tables, columns, keys, and constraints. Import skips the co
 ## 3. Generate and register the initial migration
 
 ```sh
-yarn kataori-migration generate initial
-yarn kataori-migration baseline 000001_initial --dry-run
+yarn kataori generate initial
+yarn kataori baseline 000001_initial --dry-run
 ```
 
 Review `000001_initial/migration.sql` and `snapshot.json` and commit them alongside the config and table definitions. The initial SQL must be able to recreate the schema in an empty database. Keep seeds and data corrections separate. A baseline checks schema structure and cannot verify data contents or the effects of custom SQL.
@@ -52,9 +52,9 @@ Review `000001_initial/migration.sql` and `snapshot.json` and commit them alongs
 When the dry run reports `Schema matches. Would baseline 000001_initial.`, register the baseline with the same files.
 
 ```sh
-yarn kataori-migration baseline 000001_initial
-yarn kataori-migration status
-yarn kataori-migration drift
+yarn kataori baseline 000001_initial
+yarn kataori status
+yarn kataori drift
 ```
 
 Kataori writes one row to `_kataori_migrations` with the first migration's name, checksum, and `applied` status. Later migrations remain `pending` in `status`. Before applying a later migration, you can repeat `baseline` with the same files without duplicating the row. A bundled runner accepts the same arguments, for example `node migration.cjs baseline 000001_initial --dry-run`.
@@ -66,10 +66,10 @@ If the schemas differ, the command exits with code 1, reports the affected objec
 For example, add a nullable column to an existing table in `db/schema.ts`, then generate the next migration.
 
 ```sh
-yarn kataori-migration generate add_note
-yarn kataori-migration migrate
-yarn kataori-migration status --check
-yarn kataori-migration drift
+yarn kataori generate add_note
+yarn kataori migrate
+yarn kataori status --check
+yarn kataori drift
 ```
 
 Register the same initial files once per production environment, then deploy the reviewed migrations that follow. For multi-instance deployments, apply DDL from a single deployment job. Initialize new databases with `migrate` starting from the first migration.

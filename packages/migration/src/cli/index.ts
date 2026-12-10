@@ -25,7 +25,7 @@ function warnings(plan: MigrationPlan) {
 }
 
 async function main() {
-  const cli = cac("kataori-migration");
+  const cli = cac("kataori");
   cli.option(
     "-c, --config <file>",
     "Config module (default: kataori-migration.config.ts)",
@@ -74,7 +74,7 @@ async function main() {
       warnings(plan);
       if (plan.statements.length) {
         console.log(
-          `Pending schema changes: ${plan.statements.length} SQL statements. Run kataori-migration generate <name>.`,
+          `Pending schema changes: ${plan.statements.length} SQL statements. Run kataori generate <name>.`,
         );
         process.exitCode = 1;
       } else console.log("No schema changes.");

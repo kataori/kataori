@@ -567,7 +567,7 @@ __metadata:
     tsdown: "npm:^0.23.7"
     typescript: "npm:^6.0.3"
   bin:
-    kataori-migration: ./dist/cli/index.mjs
+    kataori: ./dist/cli/index.mjs
   languageName: unknown
   linkType: soft
 

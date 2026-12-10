@@ -122,8 +122,8 @@ const markdown = generateSchemaDoc({ dialect: "postgres", tables: [users] });
 ```
 
 ```sh
-yarn kataori-migration doc
-yarn kataori-migration doc --config ./config/migration.ts --out ./docs/schema.md
+yarn kataori doc
+yarn kataori doc --config ./config/migration.ts --out ./docs/schema.md
 ```
 
 Print to stdout or specify a `.md` file relative to the working directory with `--out`. Parent directories are created as needed and rerunning updates the file. Table and column comments are plain text for documentation. Editing only comments affects the next `doc` output without changing migration SQL or snapshot diffs.
@@ -133,8 +133,8 @@ Print to stdout or specify a `.md` file relative to the working directory with `
 `doc --format mermaid` generates Mermaid source showing configured tables, columns, and foreign keys. No database connection is required.
 
 ```sh
-yarn kataori-migration doc --format mermaid
-yarn kataori-migration doc --format mermaid --out ./docs/schema.mmd
+yarn kataori doc --format mermaid
+yarn kataori doc --format mermaid --out ./docs/schema.mmd
 ```
 
 Save to `.mmd` or `.mermaid`. For GitHub Markdown, paste stdout into a `mermaid` code block. The programmatic API is `generateErDiagram({ dialect, tables })` from `@kataori/migration`.
@@ -160,13 +160,13 @@ Columns appear in definition order with shared schema type names. `PK` marks pri
 `scaffold-entities` reads the configured `tables` and creates an editable TypeScript file per table with a primary key. No database connection or applied migration history is required. Install `@kataori/entity`, `@kataori/db`, and `graphql` in the consuming app.
 
 ```sh
-yarn kataori-migration scaffold-entities --out ./src/entities
+yarn kataori scaffold-entities --out ./src/entities
 ```
 
 The default output is `entities/` under the working directory. If the configuration imports tables from `src/schema.ts`, specify that same module so generated code can import physical definitions directly. Export each target table with a primary key as a named export from the schema module.
 
 ```sh
-yarn kataori-migration scaffold-entities --config ./config/migration.ts --schema ./src/schema.ts --out ./src/entities
+yarn kataori scaffold-entities --config ./config/migration.ts --schema ./src/schema.ts --out ./src/entities
 ```
 
 | File | Contents and behavior on regeneration |
@@ -260,7 +260,7 @@ Foreign keys work with the ordinary CLI and the single-file build. Older snapsho
 ```sh
 yarn add @kataori/db
 yarn add -D @kataori/migration
-yarn kataori-migration init --dialect postgres
+yarn kataori init --dialect postgres
 ```
 
 `init` creates `./kataori-migration.config.ts` and preserves existing files. If schemas live in another module, list every table as follows.
@@ -278,14 +278,14 @@ export default defineMigrationConfig({
 ```
 
 ```sh
-yarn kataori-migration generate init
+yarn kataori generate init
 # Edit the schema before generating the next migration.
-yarn kataori-migration generate add_email
-yarn kataori-migration check
+yarn kataori generate add_email
+yarn kataori check
 # Preview the SQL without saving it.
-yarn kataori-migration generate preview --dry-run
+yarn kataori generate preview --dry-run
 # Choose a configuration file explicitly.
-yarn kataori-migration generate add_email --config ./config/migration.ts
+yarn kataori generate add_email --config ./config/migration.ts
 ```
 
 - `generate <name>` compares against the latest generated snapshot and saves SQL and snapshot together when changes exist. Warnings go to stderr.
@@ -318,8 +318,8 @@ During generation, `.kataori-migration.lock` prevents concurrent writers. SQL an
 `dump-schema` inspects tables in the connected MySQL database or PostgreSQL `current_schema()` and generates an editable TypeScript module. Define `connect` in the config. You can start with `tables: []`.
 
 ```sh
-yarn kataori-migration dump-schema                       # Preview on stdout
-yarn kataori-migration dump-schema --out ./db/schema.ts  # Save to a new file
+yarn kataori dump-schema                       # Preview on stdout
+yarn kataori dump-schema --out ./db/schema.ts  # Save to a new file
 ```
 
 Import `tables` with `import { tables } from "./db/schema.js";` and pass it to `defineMigrationConfig({ dialect, connect, tables })`. Individual named exports such as `table_users` work with `scaffold-entities --schema ./db/schema.ts` and `entityFromTable`. Preview the initial DDL with `generate initial --dry-run`. Apply initial DDL to an empty database. To continue managing a live database, configure `legacyHistoryTable` before import if needed, generate the initial migration, and record it with `baseline`. [Migrate from legacy sasat](../../docs/adopting-existing-databases.md)
@@ -336,8 +336,8 @@ Import `tables` with `import { tables } from "./db/schema.js";` and pass it to `
 `baseline <name>` compares the first migration's snapshot against the live database using the same coverage as `drift`. Include initial schema SQL capable of creating the schema in an empty database.
 
 ```sh
-yarn kataori-migration baseline 000001_initial --dry-run
-yarn kataori-migration baseline 000001_initial
+yarn kataori baseline 000001_initial --dry-run
+yarn kataori baseline 000001_initial
 ```
 
 On a match, it records only the name, checksum, and applied status. Dry runs and mismatches do not even create the history table. The CLI and distribution bundle use the same database lock and validation. Baseline covers only the first migration. Apply subsequent migrations with `migrate`.
@@ -381,17 +381,17 @@ connect: () => new MysqlClient({
 `migrate`, `status` (including `--check`), `drift`, `resolve`, and `seed` with seeds to run acquire a client through `connect()`. `seed --list` reads only configured names. Return a new client each time. The command calls `release()` at the end. `generate` and `check` run offline. Set environment variables before invoking commands.
 
 ```sh
-yarn kataori-migration generate add_email
-yarn kataori-migration status
-yarn kataori-migration migrate
-yarn kataori-migration status
+yarn kataori generate add_email
+yarn kataori status
+yarn kataori migrate
+yarn kataori status
 ```
 
 - `migrate` executes pending local SQL in sequence order. It does nothing when all migrations are applied and never regenerates SQL from current `tables`.
 - `status` shows each migration as `pending`, `running`, `applied`, or `failed`. Successful inspection exits with 0. Use `check` separately in CI for ungenerated diffs.
 - Database commands also accept `--config <file>`.
 
-At deployment, run `kataori-migration status --check` to verify all generated migrations were applied. An empty or fully applied history succeeds. Pending, running, or failed entries produce exit code 1 and the first affected migration name and status. The bundle supports `node migration.cjs status --check`. Like ordinary status, it initializes the history table without executing migration SQL.
+At deployment, run `kataori status --check` to verify all generated migrations were applied. An empty or fully applied history succeeds. Pending, running, or failed entries produce exit code 1 and the first affected migration name and status. The bundle supports `node migration.cjs status --check`. Like ordinary status, it initializes the history table without executing migration SQL.
 
 `_kataori_migrations` stores filenames, checksums, and states. Its name is reserved and unavailable to schema definitions and migration SQL. Even `status` creates the history table on first use. Editing or deleting applied SQL or snapshots causes an error. Use `drift` to verify live table structure.
 
@@ -401,7 +401,7 @@ PostgreSQL commits each migration's SQL and applied status in the same transacti
 
 ## Check for live schema drift
 
-`yarn kataori-migration drift` compares the most recently **applied** snapshot with the live database. Bundles provide the same check with `node migration.cjs drift`. Differences report `expected` and `actual` per object and produce exit code 1. `<absent>` means the object is missing on that side.
+`yarn kataori drift` compares the most recently **applied** snapshot with the live database. Bundles provide the same check with `node migration.cjs drift`. Differences report `expected` and `actual` per object and produce exit code 1. `<absent>` means the object is missing on that side.
 
 ```text
 Schema drift check against 000002_profile:
@@ -418,11 +418,11 @@ users.index users_email: expected UNIQUE BTREE (email), actual <absent>
 
 ```sh
 # Generate SQL from the schema changes and review it.
-yarn kataori-migration generate add_email
+yarn kataori generate add_email
 # Bundle the migration history, configuration, runner, and selected database driver.
-yarn kataori-migration build --out migration.cjs
+yarn kataori build --out migration.cjs
 # Build an ES module.
-yarn kataori-migration build --out migration.mjs
+yarn kataori build --out migration.mjs
 ```
 
 `--out` resolves against the working directory and defaults to `migration.cjs`. You can also pass `--config <file>`. Choose a `.cjs` or `.mjs` output. Build requires generated history and does not generate outstanding schema changes.
@@ -470,10 +470,10 @@ export default defineMigrationConfig({
 ```
 
 ```sh
-yarn kataori-migration seed --list
-yarn kataori-migration migrate
-yarn kataori-migration seed roles
-yarn kataori-migration seed
+yarn kataori seed --list
+yarn kataori migrate
+yarn kataori seed roles
+yarn kataori seed
 ```
 
 `--list` prints names in declaration order without connecting. Specify a name to run only that seed or omit it to run every seed in order. Register parents before children. Bundles support `node migration.cjs seed [name]`.
@@ -487,12 +487,12 @@ The same entry point provides factory `build`, `buildMany`, and `withTestTransac
 ## Recover after a failure
 
 ```sh
-yarn kataori-migration status
+yarn kataori status
 # After manually reverting every change in the migration, allow it to run again.
-yarn kataori-migration resolve 000003_add_email --rolled-back
-yarn kataori-migration migrate
+yarn kataori resolve 000003_add_email --rolled-back
+yarn kataori migrate
 # Alternatively, finish applying every change manually and mark the migration as applied.
-yarn kataori-migration resolve 000003_add_email --applied
+yarn kataori resolve 000003_add_email --applied
 ```
 
 `resolve` handles only the final `running` or `failed` migration. **It changes history without executing or rolling back SQL.** Repair the live database first. `--rolled-back` deletes the failed entry so you can fix SQL and rerun. `--applied` records the current SQL and snapshot as applied. If files have already changed, first restore their original contents to match the checksum.

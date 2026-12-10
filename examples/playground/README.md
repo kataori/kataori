@@ -81,10 +81,10 @@ Try the CLI without a database connection. Edit the tables in `migration.config.
 
 ```sh
 yarn build:migration
-yarn kataori-migration generate init --config examples/playground/migration.config.ts
+yarn kataori generate init --config examples/playground/migration.config.ts
 # Edit migration.config.ts before running this command.
-yarn kataori-migration generate update_users --config examples/playground/migration.config.ts
-yarn kataori-migration check --config examples/playground/migration.config.ts
+yarn kataori generate update_users --config examples/playground/migration.config.ts
+yarn kataori check --config examples/playground/migration.config.ts
 ```
 
 Output goes to `build/playground-migrations/`. `check` exits with code 1 on ungenerated changes. `generate preview --dry-run` previews SQL without saving. These commands do not apply SQL to the database. In an application, track the output directory and commit the SQL and snapshot together.

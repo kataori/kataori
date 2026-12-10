@@ -5,7 +5,7 @@ import { type MigrationConfig, validateConfig } from "./config.js";
 import { runMigrations } from "./exec/run.js";
 import type { MigrationEntry } from "./history.js";
 
-/** Runtime for artifacts produced by kataori-migration build. */
+/** Runtime for artifacts produced by kataori build. */
 export async function runMigrationBundle(
   bundle: {
     dialect: DatabaseDialect;

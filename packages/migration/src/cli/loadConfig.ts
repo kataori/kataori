@@ -22,7 +22,7 @@ export async function configPath(file?: string): Promise<string> {
   }
   if (!found.length)
     throw new Error(
-      "No migration config found. Run kataori-migration init or pass --config <file>.",
+      "No migration config found. Run kataori init or pass --config <file>.",
     );
   if (found.length > 1)
     throw new Error("Multiple migration configs found. Pass --config <file>.");

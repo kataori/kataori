@@ -14,10 +14,12 @@ import { verifyEntityScaffold } from "./entity-scaffold-cases.js";
 export function verifyMigrationCli(scratch: string) {
   const project = path.join(scratch, "cli-project");
   mkdirSync(project);
-  const cli = path.join(
-    scratch,
-    "node_modules/@kataori/migration/dist/cli/index.mjs",
+  const packageDir = path.join(scratch, "node_modules/@kataori/migration");
+  const manifest = JSON.parse(
+    readFileSync(path.join(packageDir, "package.json"), "utf8"),
   );
+  assert.equal(typeof manifest.bin?.kataori, "string");
+  const cli = path.join(packageDir, manifest.bin.kataori);
   function run(args: string[], status = 0, cwd = project) {
     const result = spawnSync(process.execPath, [cli, ...args], {
       cwd,
@@ -34,6 +36,7 @@ export function verifyMigrationCli(scratch: string) {
   assert.match(run(["status", "--help"]), /--check/);
   assert.match(run(["baseline", "--help"]), /--dry-run/);
   const help = run(["--help"]);
+  assert.match(help, /\$ kataori <command>/);
   assert.match(help, /generate <name>/);
   assert.match(help, /dump-schema/);
   assert.doesNotMatch(help, /dump-db/);
