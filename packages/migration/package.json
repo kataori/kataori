@@ -37,14 +37,15 @@
     "./testing": {
       "import": "./dist/testing.mjs",
       "require": "./dist/testing.cjs"
+    },
+    "./cli": {
+      "import": "./dist/cli/index.mjs",
+      "require": "./dist/cli/index.cjs"
     }
   },
   "dependencies": {
     "@kataori/db": "workspace:^",
     "cac": "^7.1.1",
     "esbuild": "^0.28.2"
-  },
-  "bin": {
-    "kataori": "./dist/cli/index.mjs"
   }
 }

@@ -11,7 +11,7 @@ import { dumpDatabaseSchema, generateMigration } from "@kataori/migration";
 import { schemaDifferences } from "../../../packages/migration/src/exec/drift.js";
 
 async function verifyDumpConsumers(dir: string, dialect: DBClient["dialect"]) {
-  const cli = path.resolve("packages/migration/dist/cli/index.mjs");
+  const cli = path.resolve("packages/cli/src/index.mjs");
   const args = { cwd: dir, encoding: "utf8" } as const;
   const run = (...command: string[]) =>
     execFileSync(
@@ -186,7 +186,7 @@ export default { dialect: "${dialect}", tables: [], connect: () => new ${clientC
 }) };`,
     );
     execFileSync(process.execPath, [
-      path.resolve("packages/migration/dist/cli/index.mjs"),
+      path.resolve("packages/cli/src/index.mjs"),
       "dump-schema",
       "--config",
       config,

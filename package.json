@@ -48,6 +48,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
+    "@kataori/cli": "workspace:^",
     "@kataori/db": "workspace:^",
     "@kataori/entity": "workspace:^",
     "@kataori/migration": "workspace:^",

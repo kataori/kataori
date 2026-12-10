@@ -12,14 +12,10 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-export function verifyMigrationBundle(scratch: string) {
+export function verifyMigrationBundle(scratch: string, cli: string) {
   const source = path.join(scratch, "bundle-source");
   const deploy = mkdtempSync(path.join(tmpdir(), "kataori-bundle offline #-"));
   mkdirSync(source);
-  const cli = path.join(
-    scratch,
-    "node_modules/@kataori/migration/dist/cli/index.mjs",
-  );
   const config = `import { PostgresClient } from "@kataori/db/postgres";
 import { column, table } from "@kataori/db/schema";
 if (process.env.FAIL_CONFIG_IMPORT) throw Error("config must not execute for help/list");

@@ -514,6 +514,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@kataori/cli@workspace:^, @kataori/cli@workspace:packages/cli":
+  version: 0.0.0-use.local
+  resolution: "@kataori/cli@workspace:packages/cli"
+  dependencies:
+    "@kataori/migration": "workspace:^"
+    cac: "npm:^7.1.1"
+  bin:
+    kataori: ./src/index.mjs
+  languageName: unknown
+  linkType: soft
+
 "@kataori/db@workspace:^, @kataori/db@workspace:packages/db":
   version: 0.0.0-use.local
   resolution: "@kataori/db@workspace:packages/db"
@@ -566,8 +577,6 @@ __metadata:
     esbuild: "npm:^0.28.2"
     tsdown: "npm:^0.23.7"
     typescript: "npm:^6.0.3"
-  bin:
-    kataori: ./dist/cli/index.mjs
   languageName: unknown
   linkType: soft
 
@@ -1374,6 +1383,7 @@ __metadata:
   resolution: "kataori@workspace:."
   dependencies:
     "@biomejs/biome": "npm:^2.6.9"
+    "@kataori/cli": "workspace:^"
     "@kataori/db": "workspace:^"
     "@kataori/entity": "workspace:^"
     "@kataori/migration": "workspace:^"

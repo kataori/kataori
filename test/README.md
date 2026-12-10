@@ -4,7 +4,7 @@ Run these commands from the repository root.
 
 | Command | Coverage |
 | --- | --- |
-| `yarn build` | ESM, CommonJS, and type declarations for all three packages |
+| `yarn build` | ESM, CommonJS, and type declarations for the db, entity, and migration libraries (the CLI ships as executable JavaScript) |
 | `yarn test` | Workspace unit tests and coverage |
 | `yarn test:typecheck` | Unit tests, type inference examples, integration tests, and example types |
 | `yarn test:boundaries` | Workspace dependency direction |

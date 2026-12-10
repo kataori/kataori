@@ -88,10 +88,7 @@ export async function verifyMigrationApply(dialect: "mysql" | "postgres") {
         ],
       };`,
     );
-    const cli = path.join(
-      process.cwd(),
-      "packages/migration/dist/cli/index.mjs",
-    );
+    const cli = path.join(process.cwd(), "packages/cli/src/index.mjs");
     const run = (
       args: string[],
       fails = false,

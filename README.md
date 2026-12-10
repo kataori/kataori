@@ -7,6 +7,7 @@ Kataori lets you share TypeScript table definitions across MySQL or PostgreSQL, 
 | [@kataori/db](packages/db/README.md) | Table definitions, SQL expressions, connections, and transactions |
 | [@kataori/entity](packages/entity/README.md) | Typed reads and writes, relations, GraphQL, and subscriptions |
 | [@kataori/migration](packages/migration/README.md) | Generate and apply schema changes, adopt existing databases, run seeds, and generate ER diagrams |
+| [@kataori/cli](packages/cli/README.md) | Shared `kataori` command for schema generation, migrations, and other development tasks |
 
 ## Development
 

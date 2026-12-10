@@ -1,0 +1,24 @@
+{
+  "name": "@kataori/cli",
+  "version": "0.1.0",
+  "description": "Shared command-line interface for Kataori",
+  "license": "MIT",
+  "author": "nin138 <ninian138@gmail.com>",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "src/index.mjs"
+  ],
+  "bin": {
+    "kataori": "./src/index.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@kataori/migration": "workspace:^",
+    "cac": "^7.1.1"
+  }
+}

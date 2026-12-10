@@ -257,9 +257,11 @@ Foreign keys work with the ordinary CLI and the single-file build. Older snapsho
 
 ## Configuration and CLI
 
+Install `@kataori/cli` for the `kataori` command and `@kataori/migration` for the APIs imported by your configuration. If you only call migration functions from code, you can omit the CLI.
+
 ```sh
 yarn add @kataori/db
-yarn add -D @kataori/migration
+yarn add -D @kataori/cli @kataori/migration
 yarn kataori init --dialect postgres
 ```
 

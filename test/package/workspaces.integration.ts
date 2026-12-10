@@ -20,7 +20,7 @@ const root = process.cwd();
 test("packed workspaces support both GraphQL peer versions", async (t) => {
   const archives = mkdtempSync(path.join(tmpdir(), "kataori-pack-"));
   try {
-    for (const name of ["db", "entity", "migration"]) {
+    for (const name of ["db", "entity", "migration", "cli"]) {
       execFileSync(
         "yarn",
         [
@@ -47,7 +47,8 @@ function verifyWorkspaces(archives: string, major: 16 | 17) {
   const scratch = mkdtempSync(path.join(tmpdir(), "kataori-workspaces-"));
   try {
     const modules = path.join(scratch, "node_modules");
-    for (const name of ["db", "entity", "migration"]) {
+    let cli: string | undefined;
+    for (const name of ["db", "entity", "migration", "cli"]) {
       const archive = path.join(archives, `${name}.tgz`);
       const destination = path.join(modules, "@kataori", name);
       mkdirSync(destination, { recursive: true });
@@ -62,6 +63,12 @@ function verifyWorkspaces(archives: string, major: 16 | 17) {
         readFileSync(path.join(destination, "package.json"), "utf8"),
       );
       assert.ok(!JSON.stringify(manifest.dependencies).includes("workspace:"));
+      if (name === "cli") {
+        assert.equal(typeof manifest.bin?.kataori, "string");
+        cli = path.join(destination, manifest.bin.kataori);
+      } else {
+        assert.equal(manifest.bin?.kataori, undefined);
+      }
       if (name === "db" || name === "entity") {
         assert.equal(manifest.peerDependencies.graphql, "^16.14.2 || ^17.0.0");
       }
@@ -82,8 +89,9 @@ function verifyWorkspaces(archives: string, major: 16 | 17) {
         dependency === "graphql" && major === 17 ? "graphql17" : dependency;
       symlinkSync(path.join(root, "node_modules", installed), target);
     }
-    verifyMigrationCli(scratch);
-    verifyMigrationBundle(scratch);
+    assert.ok(cli);
+    verifyMigrationCli(scratch, cli);
+    verifyMigrationBundle(scratch, cli);
     const body = `
 for (const name of ["db","entity","migration"]) {
   const testing = await loadTesting("@kataori/" + name + "/testing");

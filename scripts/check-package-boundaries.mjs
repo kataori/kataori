@@ -3,7 +3,14 @@ import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
 
-for (const name of ["db", "entity", "migration"]) {
+const forbiddenDependencies = {
+  db: ["@kataori/entity", "@kataori/migration", "@kataori/cli"],
+  entity: ["@kataori/migration", "@kataori/cli"],
+  migration: ["@kataori/entity", "@kataori/cli"],
+  cli: [],
+};
+
+for (const [name, forbidden] of Object.entries(forbiddenDependencies)) {
   const manifest = JSON.parse(
     fs.readFileSync(`packages/${name}/package.json`, "utf8"),
   );
@@ -11,17 +18,6 @@ for (const name of ["db", "entity", "migration"]) {
     !manifest.dependencies?.sasat,
     `${name} must not depend on legacy sasat`,
   );
-  if (name === "db")
-    assert.ok(
-      !manifest.dependencies?.["@kataori/entity"],
-      "db must not depend on entity",
-    );
-  const forbidden =
-    name === "db"
-      ? ["@kataori/entity", "@kataori/migration"]
-      : name === "entity"
-        ? ["@kataori/migration"]
-        : ["@kataori/entity"];
   for (const dependency of forbidden)
     assert.ok(
       !manifest.dependencies?.[dependency],
@@ -29,7 +25,7 @@ for (const name of ["db", "entity", "migration"]) {
     );
   const root = path.resolve(`packages/${name}/src`);
   for (const file of fs.readdirSync(root, { recursive: true })) {
-    if (!file.endsWith(".ts") || file.endsWith(".test.ts")) continue;
+    if (!/\.(?:ts|mjs)$/.test(file) || file.endsWith(".test.ts")) continue;
     const source = ts.createSourceFile(
       file,
       fs.readFileSync(path.join(root, file), "utf8"),
@@ -51,11 +47,6 @@ for (const name of ["db", "entity", "migration"]) {
             !value.startsWith("sasat/"),
           `${name}/${file} depends on legacy ${value}`,
         );
-        if (name === "db")
-          assert.ok(
-            !value.startsWith("@kataori/entity"),
-            `${name}/${file} depends on entity`,
-          );
         for (const dependency of forbidden)
           assert.ok(
             value !== dependency && !value.startsWith(dependency + "/"),
@@ -78,5 +69,5 @@ for (const name of ["db", "entity", "migration"]) {
   }
 }
 console.log(
-  "Package boundaries: db, entity and migration respect dependency boundaries.",
+  "Package boundaries: db, entity, migration and cli respect dependency boundaries.",
 );

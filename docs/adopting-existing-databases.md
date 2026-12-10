@@ -14,7 +14,7 @@ This example uses PostgreSQL. Set `DATABASE_URL` to the target database.
 
 ```sh
 yarn add @kataori/db pg
-yarn add -D @kataori/migration
+yarn add -D @kataori/cli @kataori/migration
 ```
 
 Create `kataori-migration.config.ts` in the project root.

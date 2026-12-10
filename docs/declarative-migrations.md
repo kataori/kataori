@@ -14,7 +14,8 @@ Define the physical schema once in `@kataori/db/schema`. Both `@kataori/entity` 
 Start with the following CLI commands. Include every managed table in the config's `tables` array.
 
 ```sh
-yarn add -D @kataori/migration
+yarn add @kataori/db
+yarn add -D @kataori/cli @kataori/migration
 yarn kataori init --dialect postgres
 yarn kataori generate init
 yarn kataori check

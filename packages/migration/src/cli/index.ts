@@ -1,8 +1,7 @@
-#!/usr/bin/env node
 import { randomUUID } from "node:crypto";
 import { link, mkdir, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { cac } from "cac";
+import type { cac } from "cac";
 import { dumpDatabaseSchema } from "../exec/dumpDatabaseSchema.js";
 import { runDatabaseCommand, withMigrationClient } from "../exec/run.js";
 import { generateErDiagram } from "../generateErDiagram.js";
@@ -24,8 +23,7 @@ function warnings(plan: MigrationPlan) {
   for (const warning of plan.warnings) console.warn(`Warning: ${warning}`);
 }
 
-async function main() {
-  const cli = cac("kataori");
+export function registerMigrationCommands(cli: ReturnType<typeof cac>) {
   cli.option(
     "-c, --config <file>",
     "Config module (default: kataori-migration.config.ts)",
@@ -205,17 +203,4 @@ async function main() {
         `Built ${await buildMigrationBundle(options.config, options.out)}`,
       ),
     );
-  cli.help();
-  cli.parse(process.argv, { run: false });
-  if (!cli.matchedCommand) {
-    if (cli.args.length) throw new Error(`Unknown command: ${cli.args[0]}`);
-    if (!cli.options.help) cli.outputHelp();
-    return;
-  }
-  await cli.runMatchedCommand();
 }
-
-main().catch((error: unknown) => {
-  console.error(error instanceof Error ? error.message : String(error));
-  process.exitCode = 1;
-});

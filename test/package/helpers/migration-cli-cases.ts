@@ -11,15 +11,9 @@ import path from "node:path";
 import { verifyEntityScaffold } from "./entity-scaffold-cases.js";
 
 /** Run against the extracted package, outside the repository. */
-export function verifyMigrationCli(scratch: string) {
+export function verifyMigrationCli(scratch: string, cli: string) {
   const project = path.join(scratch, "cli-project");
   mkdirSync(project);
-  const packageDir = path.join(scratch, "node_modules/@kataori/migration");
-  const manifest = JSON.parse(
-    readFileSync(path.join(packageDir, "package.json"), "utf8"),
-  );
-  assert.equal(typeof manifest.bin?.kataori, "string");
-  const cli = path.join(packageDir, manifest.bin.kataori);
   function run(args: string[], status = 0, cwd = project) {
     const result = spawnSync(process.execPath, [cli, ...args], {
       cwd,
