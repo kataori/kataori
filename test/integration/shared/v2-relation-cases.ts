@@ -12,6 +12,10 @@ import type { QueryRunner } from "../../../packages/entity/src/index.js";
 import { createKataori } from "../../../packages/entity/src/Kataori.js";
 import { EntityNotFoundError } from "../../../packages/entity/src/runner/EntityNotFoundError.js";
 import { createQueryRunner } from "../../../packages/entity/src/runner/QueryRunner.js";
+import {
+  mysqlTestPort,
+  postgresTestPort,
+} from "../../helpers/databasePorts.js";
 import { verifyProjectAccess } from "./project-access-cases.js";
 import { verifyV2Aggregates } from "./v2-aggregate-cases.js";
 import { verifyV2AsyncContext } from "./v2-async-context-cases.js";
@@ -33,13 +37,13 @@ export async function verifyV2Relations(dialect: "mysql" | "postgres") {
     dialect === "mysql"
       ? {
           host: process.env.TEST_DB_HOST ?? "127.0.0.1",
-          port: Number(process.env.TEST_DB_PORT ?? 3308),
+          port: mysqlTestPort,
           user: process.env.TEST_DB_USER ?? "root",
           password: process.env.TEST_DB_PASSWORD ?? "",
         }
       : {
           host: process.env.TEST_PG_HOST ?? "127.0.0.1",
-          port: Number(process.env.TEST_PG_PORT ?? 5432),
+          port: postgresTestPort,
           user: process.env.TEST_PG_USER ?? "postgres",
           password: process.env.TEST_PG_PASSWORD ?? "",
         };

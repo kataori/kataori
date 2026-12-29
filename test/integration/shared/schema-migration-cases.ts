@@ -9,6 +9,10 @@ import {
   type QueryRunner,
 } from "@kataori/entity";
 import { generateMigration } from "@kataori/migration";
+import {
+  mysqlTestPort,
+  postgresTestPort,
+} from "../../helpers/databasePorts.js";
 import { verifyBigintIds } from "./bigint-id-cases.js";
 import { verifySchemaDump } from "./dump-schema-cases.js";
 import { verifyNativeColumns } from "./native-column-cases.js";
@@ -21,13 +25,13 @@ export async function verifySchemaMigration(dialect: "mysql" | "postgres") {
     dialect === "mysql"
       ? {
           host: process.env.TEST_DB_HOST ?? "127.0.0.1",
-          port: Number(process.env.TEST_DB_PORT ?? 3308),
+          port: mysqlTestPort,
           user: process.env.TEST_DB_USER ?? "root",
           password: process.env.TEST_DB_PASSWORD ?? "",
         }
       : {
           host: process.env.TEST_PG_HOST ?? "127.0.0.1",
-          port: Number(process.env.TEST_PG_PORT ?? 5432),
+          port: postgresTestPort,
           user: process.env.TEST_PG_USER ?? "postgres",
           password: process.env.TEST_PG_PASSWORD ?? "",
         };

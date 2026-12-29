@@ -7,8 +7,11 @@ import type { DBClient } from "@kataori/db";
 import { column, type Table, table } from "@kataori/db/schema";
 import { createTestFactory } from "@kataori/db/testing";
 import { dumpDatabaseSchema, generateMigration } from "@kataori/migration";
-
 import { schemaDifferences } from "../../../packages/migration/src/exec/drift.js";
+import {
+  mysqlTestPort,
+  postgresTestPort,
+} from "../../helpers/databasePorts.js";
 
 async function verifyDumpConsumers(dir: string, dialect: DBClient["dialect"]) {
   const cli = path.resolve("packages/cli/src/index.mjs");
@@ -180,7 +183,7 @@ export async function verifySchemaDump(client: DBClient, database: string) {
       `import { ${clientClass} } from "@kataori/db/${dialect}";
 export default { dialect: "${dialect}", tables: [], connect: () => new ${clientClass}({
   database: ${JSON.stringify(database)}, host: process.env.${prefix}HOST ?? "127.0.0.1",
-  port: Number(process.env.${prefix}PORT ?? ${dialect === "mysql" ? 3308 : 5432}),
+  port: ${dialect === "mysql" ? mysqlTestPort : postgresTestPort},
   user: process.env.${prefix}USER ?? "${dialect === "mysql" ? "root" : "postgres"}",
   password: process.env.${prefix}PASSWORD ?? "",
 }) };`,

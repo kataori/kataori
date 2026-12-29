@@ -26,6 +26,11 @@ services:
       DB_PASSWORD:
       DATABASE: 'test'
       REDIS_URL: 'redis://redis:6379'
+      TEST_DB_HOST: 'db'
+      TEST_DB_PORT: '3306'
+      TEST_PG_HOST: 'postgres'
+      TEST_PG_PORT: '5432'
+      TEST_REDIS_URL: 'redis://redis:6379'
     volumes:
       - ./:/app
       # Overlays the host .env inside the container only; the host file is untouched.
@@ -35,6 +40,8 @@ services:
       - dev-codex:/root/.codex
     depends_on:
       - db
+      - postgres
+      - redis
     init: true
     command: [ "sleep", "infinity" ]
     cap_add:

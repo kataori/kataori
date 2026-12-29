@@ -14,6 +14,10 @@ import {
 } from "@kataori/entity/testing";
 import { writeMigration } from "../../../packages/migration/src/cli/history.js";
 import { readMigrationHistory } from "../../../packages/migration/src/history.js";
+import {
+  mysqlTestPort,
+  postgresTestPort,
+} from "../../helpers/databasePorts.js";
 
 import { verifyBaseline } from "./migration-baseline-cases.js";
 import { verifyForeignKeys } from "./migration-foreign-key-cases.js";
@@ -26,13 +30,13 @@ export async function verifyMigrationApply(dialect: "mysql" | "postgres") {
     dialect === "mysql"
       ? {
           host: process.env.TEST_DB_HOST ?? "127.0.0.1",
-          port: Number(process.env.TEST_DB_PORT ?? 3308),
+          port: mysqlTestPort,
           user: process.env.TEST_DB_USER ?? "root",
           password: process.env.TEST_DB_PASSWORD ?? "",
         }
       : {
           host: process.env.TEST_PG_HOST ?? "127.0.0.1",
-          port: Number(process.env.TEST_PG_PORT ?? 5432),
+          port: postgresTestPort,
           user: process.env.TEST_PG_USER ?? "postgres",
           password: process.env.TEST_PG_PASSWORD ?? "",
         };
@@ -56,8 +60,8 @@ export async function verifyMigrationApply(dialect: "mysql" | "postgres") {
     );
     const connect =
       dialect === "mysql"
-        ? `new MysqlPoolClient({host:process.env.TEST_DB_HOST ?? "127.0.0.1",port:Number(process.env.TEST_DB_PORT ?? 3308),user:process.env.TEST_DB_USER ?? "root",password:process.env.TEST_DB_PASSWORD ?? "",database:process.env.MIGRATION_TEST_DB,connectionLimit:1})`
-        : `new PostgresClient({host:process.env.TEST_PG_HOST ?? "127.0.0.1",port:Number(process.env.TEST_PG_PORT ?? 5432),user:process.env.TEST_PG_USER ?? "postgres",password:process.env.TEST_PG_PASSWORD ?? "",database:process.env.MIGRATION_TEST_DB,max:1})`;
+        ? `new MysqlPoolClient({host:process.env.TEST_DB_HOST ?? "127.0.0.1",port:${mysqlTestPort},user:process.env.TEST_DB_USER ?? "root",password:process.env.TEST_DB_PASSWORD ?? "",database:process.env.MIGRATION_TEST_DB,connectionLimit:1})`
+        : `new PostgresClient({host:process.env.TEST_PG_HOST ?? "127.0.0.1",port:${postgresTestPort},user:process.env.TEST_PG_USER ?? "postgres",password:process.env.TEST_PG_PASSWORD ?? "",database:process.env.MIGRATION_TEST_DB,max:1})`;
     await writeFile(
       path.join(scratch, "kataori-migration.config.ts"),
       `import {${dialect === "mysql" ? "MysqlPoolClient" : "PostgresClient"}} from "@kataori/db/${dialect}";

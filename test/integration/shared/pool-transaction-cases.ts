@@ -3,20 +3,24 @@ import { randomUUID } from "node:crypto";
 import type { SQLTransaction } from "@kataori/db";
 import { MysqlClient, MysqlPoolClient } from "@kataori/db/mysql";
 import { PostgresClient } from "@kataori/db/postgres";
+import {
+  mysqlTestPort,
+  postgresTestPort,
+} from "../../helpers/databasePorts.js";
 
 export async function verifyPooledTransactions(dialect: "mysql" | "postgres") {
   const mysql = dialect === "mysql";
   const database = `kataori_pool_${randomUUID().replace(/-/g, "")}`;
   const mysqlSettings = {
     host: process.env.TEST_DB_HOST ?? "127.0.0.1",
-    port: Number(process.env.TEST_DB_PORT ?? 3308),
+    port: mysqlTestPort,
     user: process.env.TEST_DB_USER ?? "root",
     password: process.env.TEST_DB_PASSWORD ?? "",
     connectTimeout: 5000,
   };
   const pgSettings = {
     host: process.env.TEST_PG_HOST ?? "127.0.0.1",
-    port: Number(process.env.TEST_PG_PORT ?? 5432),
+    port: postgresTestPort,
     user: process.env.TEST_PG_USER ?? "postgres",
     password: process.env.TEST_PG_PASSWORD ?? "",
     connectionTimeoutMillis: 5000,

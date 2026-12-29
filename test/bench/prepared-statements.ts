@@ -1,4 +1,5 @@
 /** Opt-in benchmark: creates and drops only its own UUID-named databases. */
+
 import assert from "node:assert/strict";
 import { createHash, randomUUID } from "node:crypto";
 import { performance } from "node:perf_hooks";
@@ -7,6 +8,7 @@ import { createSqlGenerator, QExpr as q } from "@kataori/db";
 import { MysqlClient, MysqlPoolClient } from "@kataori/db/mysql";
 import { PostgresClient } from "@kataori/db/postgres";
 import { Pool } from "pg";
+import { mysqlTestPort, postgresTestPort } from "../helpers/databasePorts.js";
 
 const iterations = Number(process.env.BENCH_ITERATIONS ?? 100);
 const rounds = Number(process.env.BENCH_ROUNDS ?? 3);
@@ -14,14 +16,14 @@ for (const n of [iterations, rounds]) assert(Number.isSafeInteger(n) && n > 0);
 const warmup = 20;
 const mysqlSettings = {
   host: process.env.TEST_DB_HOST ?? "127.0.0.1",
-  port: Number(process.env.TEST_DB_PORT ?? 3308),
+  port: mysqlTestPort,
   user: process.env.TEST_DB_USER ?? "root",
   password: process.env.TEST_DB_PASSWORD ?? "",
   connectTimeout: 5000,
 };
 const pgSettings = {
   host: process.env.TEST_PG_HOST ?? "127.0.0.1",
-  port: Number(process.env.TEST_PG_PORT ?? 5432),
+  port: postgresTestPort,
   user: process.env.TEST_PG_USER ?? "postgres",
   password: process.env.TEST_PG_PASSWORD ?? "",
   connectionTimeoutMillis: 5000,

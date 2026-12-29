@@ -1,23 +1,28 @@
 // Child server used by the cross-process integration test. Session is a fixed test fixture.
+
 import { createServer } from "node:http";
 import { MysqlPoolClient } from "@kataori/db/mysql";
 import { PostgresClient } from "@kataori/db/postgres";
 import { createYoga } from "graphql-yoga";
 import { projectAccessSchema } from "../../../examples/playground/project-access.js";
 import { createProjectEvents } from "../../../examples/playground/project-events.js";
+import {
+  mysqlTestPort,
+  postgresTestPort,
+} from "../../helpers/databasePorts.js";
 
 export function projectTestClient(dialect: string, database?: string) {
   return dialect === "postgres"
     ? new PostgresClient({
         host: process.env.TEST_PG_HOST ?? "127.0.0.1",
-        port: Number(process.env.TEST_PG_PORT ?? 5432),
+        port: postgresTestPort,
         user: process.env.TEST_PG_USER ?? "postgres",
         password: process.env.TEST_PG_PASSWORD ?? "",
         database: database ?? "postgres",
       })
     : new MysqlPoolClient({
         host: process.env.TEST_DB_HOST ?? "127.0.0.1",
-        port: Number(process.env.TEST_DB_PORT ?? 3308),
+        port: mysqlTestPort,
         user: process.env.TEST_DB_USER ?? "root",
         password: process.env.TEST_DB_PASSWORD ?? "",
         database,

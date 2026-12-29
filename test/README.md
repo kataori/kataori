@@ -11,11 +11,16 @@ Run these commands from the repository root.
 | `yarn test:integration` | MySQL, PostgreSQL, Redis, and the playground |
 | `yarn test:package` | Tarballs, GraphQL 16/17, ESM, CommonJS, CLI, and single-file distribution |
 
-After `yarn build`, prepare dedicated MySQL, PostgreSQL, and Redis instances. For the included Compose setup, run `docker compose up -d` and execute the following commands on the host. Use a test account that can create and drop temporary databases.
+After `yarn build`, use dedicated MySQL, PostgreSQL, and Redis instances. The database accounts must be able to create and drop temporary databases. To run on the host with the default Compose ports:
 
 ```sh
-TEST_DB_PORT=3308 TEST_PG_PORT=5433 TEST_REDIS_URL=redis://127.0.0.1:6379 yarn test:integration
+docker compose up -d db postgres redis
+yarn test:integration
 ```
+
+The host defaults are MySQL at `127.0.0.1:3308`, PostgreSQL at `127.0.0.1:5433`, and Redis at `redis://127.0.0.1:6379`. Override them with `TEST_DB_HOST`, `TEST_DB_PORT`, `TEST_PG_HOST`, `TEST_PG_PORT`, and `TEST_REDIS_URL`. For example, if you set Compose's `POSTGRES_PORT` to 5434, run `TEST_PG_PORT=5434 yarn test:integration`.
+
+Inside the Compose `dev` container, run `yarn test:integration` directly. Compose sets the test variables to use service names and internal ports. Run `docker compose up -d dev` from the host to apply changed environment settings before entering the container.
 
 `yarn test:package` rebuilds distribution artifacts. Run it separately from other builds.
 
