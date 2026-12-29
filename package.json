@@ -82,5 +82,6 @@
     "*.ts": [
       "yarn check --no-errors-on-unmatched"
     ]
-  }
+  },
+  "version": "0.0.1"
 }
