@@ -6,6 +6,7 @@ coverage
 build
 /lib/
 er-diagram.mermaid
+AGENTS.override.md
 
 # dependencies
 node_modules/

@@ -44,7 +44,8 @@
     "test:integration:multi-db": "tsx --test test/integration/multi-db/*.integration.ts",
     "test:unit:db": "vitest run packages/db/src",
     "test:unit:entity": "vitest run packages/entity/src",
-    "test:unit:migration": "vitest run packages/migration/src"
+    "test:unit:migration": "vitest run packages/migration/src",
+    "codex": "docker compose exec dev codex"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",

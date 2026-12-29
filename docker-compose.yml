@@ -16,3 +16,30 @@ services:
     image: redis:8-alpine
     ports:
       - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+  dev:
+    build:
+      context: ./docker/dev
+    environment:
+      DB_HOST: 'db'
+      DB_PORT: '3306'
+      DB_USER: 'root'
+      DB_PASSWORD:
+      DATABASE: 'test'
+      REDIS_URL: 'redis://redis:6379'
+    volumes:
+      - ./:/app
+      # Overlays the host .env inside the container only; the host file is untouched.
+      - ./.env_dev:/app/.env:ro
+      - /app/node_modules
+      - dev-claude:/root/.claude
+      - dev-codex:/root/.codex
+    depends_on:
+      - db
+    init: true
+    command: [ "sleep", "infinity" ]
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+volumes:
+  dev-claude:
+  dev-codex:
