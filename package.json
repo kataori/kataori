@@ -14,6 +14,7 @@
     "node": "24.15.0"
   },
   "scripts": {
+    "release:check": "yarn install --immutable && yarn build && yarn lint && yarn test:boundaries && yarn test:typecheck && yarn test && yarn test:integration && yarn test:package",
     "build": "yarn build:db && yarn build:entity && yarn build:migration",
     "format": "biome format --write",
     "check": "biome check --write",
